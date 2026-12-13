@@ -1,2 +1,87 @@
 # update-roleplay-bot-
 update menggunakan RX 6600 XT
+# Local Offline AI Roleplay Setup (AMD RX 6600 XT)
+
+Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline di Windows menggunakan akselerasi GPU AMD (Vulkan), **KoboldCpp**, dan **SillyTavern**.
+
+---
+
+## 1. Spesifikasi & Arsitektur Sistem
+* **GPU:** AMD Radeon RX 6600 XT (8GB VRAM)
+* **Backend (AI Engine):** KoboldCpp (v1.126.2) via **Vulkan API** (`http://localhost:5001`)
+* **Model AI:** `L3-8B-Stheno-v3.2-Q4_K_M.gguf` (~4.92 GB, arsitektur Llama-3 8B)
+* **Runtime:** Node.js (Windows x64)
+* **Frontend (UI):** SillyTavern (`http://127.0.0.1:8000`)
+* **Performa:** ~37.33 tokens/detik (Context Size `8192` tokens)
+
+---
+
+## 2. Tahap 1 — Setup Backend & Model AI (KoboldCpp)
+1. **Download KoboldCpp & Model:**
+   * Unduh `koboldcpp.exe` versi terbaru untuk Windows.
+   * Unduh file model **`L3-8B-Stheno-v3.2-Q4_K_M.gguf`** dari Hugging Face.
+2. **Konfigurasi Akselerasi GPU AMD:**
+   * Buka `koboldcpp.exe`, pilih preset **`Use Vulkan`** agar pemrosesan dialihkan ke VRAM RX 6600 XT.
+   * Atur **GPU Layers** hingga seluruh layer model termuat penuh ke VRAM (8GB).
+   * Atur **Context Size** ke **`8192`**.
+   * *(Opsional)* Centang **Quiet Mode** jika tidak ingin log teks chat tampil di jendela terminal.
+3. **Jalankan Backend:**
+   * Klik **Launch** dan tunggu hingga terminal menampilkan server aktif di `http://localhost:5001`.
+
+---
+
+## 3. Tahap 2 — Instalasi Runtime & UI (Node.js + SillyTavern)
+1. **Install Node.js:**
+   * Unduh installer Node.js Windows (`.msi`) dari `nodejs.org`.
+   * Jalankan instalasi dengan opsi **Add to PATH** aktif.
+   * **Catatan Penting:** Biarkan kotak centang opsional *Tools for Native Modules* tetap **kosong** agar installer tidak mengunduh Visual Studio Build Tools yang berukuran besar.
+2. **Download & Ekstrak SillyTavern:**
+   * Unduh source code ZIP dari repositori resmi `SillyTavern/SillyTavern` di GitHub.
+   * Ekstrak ke folder lokal non-sistem (contoh: `C:\Users\<Username>\SillyTavern-release`).
+3. **Instalasi Paket & Troubleshooting (`node_modules`):**
+   * Jalankan file **`Start`** (*Windows Batch File* / `Start.bat`).
+   * **Solusi jika proses instalasi terputus atau muncul error `ERR_MODULE_NOT_FOUND`:**
+     Buka Command Prompt (`cmd`), masuk ke direktori SillyTavern, bersihkan cache, hapus folder `node_modules` yang rusak, lalu install ulang paket secara bersih:
+     ```bat
+     cd /d C:\Users\<Username>\SillyTavern-release\SillyTavern-release
+     npm cache clean --force
+     rmdir /s /q node_modules
+     npm install --omit=dev --loglevel=info
+     node server.js
+     ```
+   * Setelah selesai, buka browser di alamat **`http://127.0.0.1:8000`**.
+
+---
+
+## 4. Tahap 3 — Konfigurasi SillyTavern & Sinkronisasi Llama-3
+1. **API Connections (Ikon Colokan Listrik):**
+   * **API:** `Text Completion` *(hindari KoboldAI Classic agar streaming & format token berjalan optimal)*
+   * **API Type:** `KoboldCpp`
+   * **API URL:** `http://localhost:5001`
+   * Centang **`Derive context size from backend`** dan **`Auto-connect to Last Server`**, lalu klik **Connect** hingga muncul indikator titik hijau.
+2. **Advanced Formatting (Ikon Huruf `A`):**
+   * **Context Template:** `Llama 3 Instruct`
+   * **Instruct Template:** `Llama 3 Instruct` (pastikan tombol **Power** di header kolom ini dalam keadaan menyala/aktif)
+   * **System Prompt:** `Neutral - Chat`
+3. **AI Response Configuration (Ikon Tiga Garis Pengatur):**
+   * Pastikan **Context Size (tokens)** berada di angka **`8192`**.
+   * Atur sampler (seperti **Temperature** di kisaran `0.85–1.0` dan **Min P** di `0.05–0.1`) untuk respons yang luwes dan tidak repetitif.
+
+---
+
+## 5. Tahap 4 — Setup User Persona & Character Card
+1. **User Persona (Ikon Wajah Tersenyum):**
+   * Buat profil pengguna (**Avi**) dan set sebagai **Default** agar variabel `{{user}}` otomatis merujuk ke identitas pengguna.
+2. **Character Card (Ikon Kartu Kontak):**
+   * Buat karakter baru (**Jessica Cruz**).
+   * **Best Practice Prompting:**
+     * Isi kolom **`Description`** menggunakan bahasa Inggris terstruktur (Appearance, Personality, Powers, Setting, Writing Style) agar model membaca konsistensi karakter secara akurat.
+     * Isi kolom **`First message`** menggunakan bahasa Indonesia santai dengan format narasi `*aksi*` dan `"dialog"` agar seluruh balasan berikutnya otomatis mengikuti gaya bahasa yang sama.
+   * Klik **Create Character** untuk menyimpan.
+
+---
+
+## 6. Daily Workflow (Cara Menjalankan Sehari-hari)
+1. Buka **KoboldCpp** → muat model Stheno (Vulkan) → klik **Launch** → *minimize* jendela terminal.
+2. Buka folder **SillyTavern** → klik dua kali **`Start`** (`Start.bat`) → *minimize* jendela terminal.
+3. Chat langsung di browser pada alamat **`http://127.0.0.1:8000`**.
