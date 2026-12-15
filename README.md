@@ -91,3 +91,40 @@ Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline
 
 <img width="462" height="901" alt="image" src="https://github.com/user-attachments/assets/a97fc57b-fe32-4581-b3dc-7100bbc78e72" />
 
+
+# Setup Visual Novel Mode & Character Expressions di SillyTavern
+
+Panduan konfigurasi untuk menampilkan perubahan ekspresi karakter secara otomatis dan mengaktifkan tampilan ala game *visual novel* di SillyTavern.
+
+## 1. Siapkan Aset Gambar Ekspresi (Sprites)
+Siapkan minimal 5–6 gambar karakter dengan gaya ilustrasi dan wajah yang seragam. Prioritaskan emosi utama berikut agar transisi ekspresi terasa hidup:
+* **`neutral`** *(wajib — berfungsi sebagai ekspresi dasar sekaligus cadangan)*
+* **`joy`** *(senyum hangat / senang)*
+* **`love`** *(tatapan lembut / romantis)*
+* **`caring`** *(perhatian / peduli)*
+* **`nervousness` / `embarrassment`** *(tersipu / salah tingkah)*
+* **`desire`** *(tatapan intens / menggoda)*
+
+## 2. Aktifkan Ekstensi Character Expressions
+1. Klik ikon **Extensions** (ikon tumpukan balok di bar atas SillyTavern).
+2. Buka bagian **Character Expressions**, lalu centang **Enable Expressions** dan **Show expression**.
+3. Pada **Classifier API**, pilih **`Local`** agar deteksi emosi berjalan cepat di browser tanpa memakan jatah VRAM GPU (atau pilih **`LLM`** jika ingin model lokal membaca konteks emosi secara langsung dengan tambahan jeda 1–2 detik).
+4. Ubah **Default / Fallback Expression** dari `[ No fallback ]` menjadi **`neutral`** supaya sprite tetap tampil memakai ekspresi netral ketika AI memunculkan emosi yang slotnya masih kosong.
+
+## 3. Pasang Sprite ke Profil Karakter
+Pilih salah satu metode berikut:
+
+* **Cara A — Unggah via UI SillyTavern:**
+  1. Buka kartu karakter di panel kanan, lalu klik ikon **wajah tersenyum (Expressions / Sprites)** (atau gulir ke bagian `Sprite set: [Nama Karakter]` di dalam menu **Extensions → Character Expressions**).
+  2. Klik ikon **Upload** (panah ke atas) pada tiap slot emosi yang sudah disiapkan dan pilih file gambarnya hingga label berubah hijau.
+
+* **Cara B — Salin Langsung ke Folder Lokal:**
+  1. Buka folder `SillyTavern-release/public/characters/[Nama_Karakter]/` (buat folder baru sesuai nama kartu karakter jika belum tersedia).
+  2. Masukkan file gambar (`.png`, `.jpg`, atau `.webp`) dan namai sesuai label emosinya, misalnya `neutral.png`, `joy.png`, `love.png`, `caring.png`, dan `nervousness.png`.
+
+## 4. Aktifkan Visual Novel Mode & Sesuaikan Posisi
+1. Klik ikon **User Settings** (ikon roda gigi di bar paling atas SillyTavern).
+2. Centang **Visual Novel Mode** untuk memunculkan sprite karakter berukuran besar di sisi layar chat.
+3. Seret gambar karakter langsung menggunakan mouse di layar untuk mengatur posisi yang nyaman agar tidak menutupi teks percakapan.
+4. *(Opsional)* Centang **Use expression as avatar** di menu **Extensions → Character Expressions** apabila ingin foto profil bulat kecil di samping nama karakter ikut berubah mengikuti ekspresi.
+
