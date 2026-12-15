@@ -85,3 +85,9 @@ Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline
 1. Buka **KoboldCpp** → muat model Stheno (Vulkan) → klik **Launch** → *minimize* jendela terminal.
 2. Buka folder **SillyTavern** → klik dua kali **`Start`** (`Start.bat`) → *minimize* jendela terminal.
 3. Chat langsung di browser pada alamat **`http://127.0.0.1:8000`**.
+
+
+<img width="465" height="924" alt="image" src="https://github.com/user-attachments/assets/78372793-8d6c-4ec2-b46c-43914d0197ea" />
+
+<img width="462" height="901" alt="image" src="https://github.com/user-attachments/assets/a97fc57b-fe32-4581-b3dc-7100bbc78e72" />
+
