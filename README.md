@@ -16,7 +16,7 @@ Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline
 
 ---
 
-## 2. Tahap 1 — Setup Backend & Model AI (KoboldCpp)
+## 2. Tahap 1 Setup Backend & Model AI (KoboldCpp)
 1. **Download KoboldCpp & Model:**
    * Unduh `koboldcpp.exe` versi terbaru untuk Windows.
    * Unduh file model **`L3-8B-Stheno-v3.2-Q4_K_M.gguf`** dari Hugging Face.
@@ -30,7 +30,7 @@ Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline
 
 ---
 
-## 3. Tahap 2 — Instalasi Runtime & UI (Node.js + SillyTavern)
+## 3. Tahap 2 Instalasi Runtime & UI (Node.js + SillyTavern)
 1. **Install Node.js:**
    * Unduh installer Node.js Windows (`.msi`) dari `nodejs.org`.
    * Jalankan instalasi dengan opsi **Add to PATH** aktif.
@@ -53,7 +53,7 @@ Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline
 
 ---
 
-## 4. Tahap 3 — Konfigurasi SillyTavern & Sinkronisasi Llama-3
+## 4. Tahap 3 Konfigurasi SillyTavern & Sinkronisasi Llama-3
 1. **API Connections (Ikon Colokan Listrik):**
    * **API:** `Text Completion` *(hindari KoboldAI Classic agar streaming & format token berjalan optimal)*
    * **API Type:** `KoboldCpp`
@@ -69,7 +69,7 @@ Blueprint instalasi dan konfigurasi environment AI roleplay lokal secara offline
 
 ---
 
-## 5. Tahap 4 — Setup User Persona & Character Card
+## 5. Tahap 4 Setup User Persona & Character Card
 1. **User Persona (Ikon Wajah Tersenyum):**
    * Buat profil pengguna (**Avi**) dan set sebagai **Default** agar variabel `{{user}}` otomatis merujuk ke identitas pengguna.
 2. **Character Card (Ikon Kartu Kontak):**
@@ -136,7 +136,7 @@ Pilih salah satu metode berikut:
 
 ---
 
-## 🛠️ Spesifikasi & Setup
+##  Spesifikasi & Setup
 - **PC (Server):** Windows 10, AMD Ryzen 5 2600, RX 6600 XT (8GB VRAM), 16GB RAM.
 - **Client (Layar Chat):** HP Infinix Hot 11 (Brave Browser).
 - **Software:** KoboldCpp (Model: Gemma 2 9B) + SillyTavern 1.19.1.
@@ -144,7 +144,7 @@ Pilih salah satu metode berikut:
 
 ---
 
-## 💡 Konsep Utama yang Dipelajari
+##  Konsep Utama yang Dipelajari
 1. **Kenapa Aplikasi AI di HP Ringan?**
    - Aplikasi komersial (seperti Poly AI/Chai) hanya menjadikan HP sebagai "layar chat". Pemrosesan AI dilakukan di server data center mereka.
    - Dalam setup lokal, **PC berperan sebagai server** (menanggung beban VRAM GPU 8GB untuk model), sedangkan **HP hanya menjadi antarmuka web ringan**.
@@ -155,7 +155,7 @@ Pilih salah satu metode berikut:
 
 ---
 
-## 🚀 Langkah Eksekusi & Konfigurasi
+##  Langkah Eksekusi & Konfigurasi
 
 ### 1. Membuka Akses Lokal di SillyTavern (`config.yaml`)
 - Mengubah `listen: false` menjadi `listen: true`.
