@@ -128,3 +128,41 @@ Pilih salah satu metode berikut:
 3. Seret gambar karakter langsung menggunakan mouse di layar untuk mengatur posisi yang nyaman agar tidak menutupi teks percakapan.
 4. *(Opsional)* Centang **Use expression as avatar** di menu **Extensions → Character Expressions** apabila ingin foto profil bulat kecil di samping nama karakter ikut berubah mengikuti ekspresi.
 
+
+#"Server AI Roleplay Pribadi" (PC ke HP)
+
+**Tanggal:** 24 Desember 2026 (Sesi Dini Hari ~02:17 - 02:50 WIB)  
+**Target:** Akses **SillyTavern** + **KoboldCpp** secara lokal dari HP agar pengalaman chat ringan, *full-screen*, dan privasi tetap terjaga (mirip aplikasi *Poly AI*, tapi 100% *offline/local*).
+
+---
+
+## 🛠️ Spesifikasi & Setup
+- **PC (Server):** Windows 10, AMD Ryzen 5 2600, RX 6600 XT (8GB VRAM), 16GB RAM.
+- **Client (Layar Chat):** HP Infinix Hot 11 (Brave Browser).
+- **Software:** KoboldCpp (Model: Gemma 2 9B) + SillyTavern 1.19.1.
+- **Jaringan:** Wi-Fi Lokal (IPv4 PC: `[IP_LOKAL_PC]`, Port: `8000`).
+
+---
+
+## 💡 Konsep Utama yang Dipelajari
+1. **Kenapa Aplikasi AI di HP Ringan?**
+   - Aplikasi komersial (seperti Poly AI/Chai) hanya menjadikan HP sebagai "layar chat". Pemrosesan AI dilakukan di server data center mereka.
+   - Dalam setup lokal, **PC berperan sebagai server** (menanggung beban VRAM GPU 8GB untuk model), sedangkan **HP hanya menjadi antarmuka web ringan**.
+2. **1 Model untuk Banyak Karakter:**
+   - Perbedaan sifat karakter bukan berasal dari model AI yang berbeda-beda, melainkan dari teks *System Prompt / Character Card* (berukuran hanya beberapa KB) yang disisipkan di balik layar.
+3. **Alasan Mengapa IP Lokal Aman:**
+   - Alamat IP lokal (`192.168.x.x`) hanya berlaku di dalam jaringan Wi-Fi rumah (LAN), tidak bisa diakses dari internet publik tanpa *tunneling/port forwarding*.
+
+---
+
+## 🚀 Langkah Eksekusi & Konfigurasi
+
+### 1. Membuka Akses Lokal di SillyTavern (`config.yaml`)
+- Mengubah `listen: false` menjadi `listen: true`.
+- Mengubah `whitelistMode: true` menjadi `false` agar perangkat lain di jaringan Wi-Fi yang sama bisa terhubung.
+- Mengaktifkan **Basic Authentication** untuk keamanan:
+  ```yaml
+  basicAuthMode: true
+  basicAuthUser:
+    username: "[USERNAME_KAMU]"
+    password: "[PASSWORD_KAMU]"
