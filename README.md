@@ -166,3 +166,5 @@ Pilih salah satu metode berikut:
   basicAuthUser:
     username: "[USERNAME_KAMU]"
     password: "[PASSWORD_KAMU]"
+    <img width="220" height="310" alt="image" src="https://github.com/user-attachments/assets/cf08331a-5e4a-40fd-b919-9d9721f983ea" />
+
