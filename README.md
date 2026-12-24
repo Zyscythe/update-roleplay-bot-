@@ -129,7 +129,7 @@ Pilih salah satu metode berikut:
 4. *(Opsional)* Centang **Use expression as avatar** di menu **Extensions → Character Expressions** apabila ingin foto profil bulat kecil di samping nama karakter ikut berubah mengikuti ekspresi.
 
 
-#"Server AI Roleplay Pribadi" (PC ke HP)
+##  "Server AI Roleplay Pribadi" (PC ke HP)
 
 **Tanggal:** 24 Desember 2026 (Sesi Dini Hari ~02:17 - 02:50 WIB)  
 **Target:** Akses **SillyTavern** + **KoboldCpp** secara lokal dari HP agar pengalaman chat ringan, *full-screen*, dan privasi tetap terjaga (mirip aplikasi *Poly AI*, tapi 100% *offline/local*).
