@@ -161,12 +161,11 @@ Pilih salah satu metode berikut:
 - Mengubah `listen: false` menjadi `listen: true`.
 - Mengubah `whitelistMode: true` menjadi `false` agar perangkat lain di jaringan Wi-Fi yang sama bisa terhubung.
 - Mengaktifkan **Basic Authentication** untuk keamanan:
+
+<img width="220" height="310" alt="image" src="https://github.com/user-attachments/assets/4854b2d7-7459-4c4b-9249-333f42b9d3bc" />
+
   ```yaml
   basicAuthMode: true
   basicAuthUser:
     username: "[USERNAME_KAMU]"
     password: "[PASSWORD_KAMU]"
-
-    
-    <img width="220" height="310" alt="image" src="https://github.com/user-attachments/assets/cf08331a-5e4a-40fd-b919-9d9721f983ea" />
-
