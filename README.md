@@ -198,3 +198,31 @@ Pilih salah satu metode berikut:
 1. Besok daftarkan nomor HP di menu *Daftar e-Banking* di **ATM BCA**, lalu aktifkan fitur **Debit Online** di aplikasi **myBCA / BCA mobile**.
 2. Selesaikan top-up **$5 OpenRouter** (pastikan pilih mata uang **`US$6,44`**) dan buat API Key (`sk-or-v1-...`).
 3. Mulai bangun **asisten pribadi offline dengan fitur Vision** (baca screenshot & *problem solving*) menggunakan **Ollama + Open WebUI** atau **LM Studio / Jan AI**.
+
+---
+
+## Akses SillyTavern dari HP (via LAN / Wi-Fi Lokal)
+
+**Tanggal:** 2 Januari 2027  
+**Perangkat:** PC Nobara Linux (`192.168.18.21`) ↔ HP Infinix (jaringan Wi-Fi yang sama)
+
+### 1. Cek IP Lokal PC
+Menjalankan perintah di terminal Nobara Linux:
+```bash
+ip -4 addr show | grep inet```
+
+
+**listen: true
+port: 8000
+
+whitelistMode: false
+
+basicAuthMode: true
+basicAuthUser:
+  username: "[USERNAME_KAMU]"
+  password: "[PASSWORD_KAMU]"**
+
+
+
+
+
