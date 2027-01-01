@@ -169,3 +169,28 @@ Pilih salah satu metode berikut:
   basicAuthUser:
     username: "[USERNAME_KAMU]"
     password: "[PASSWORD_KAMU]"
+
+
+    ## 📅 Log: 1 Januari 2027 Eksperimen Local AI Roleplay & Kendala Integrasi API
+
+### 1. Stack & Setup Lokal
+* **OS / Hardware:** Nobara Linux | AMD Radeon RX 6600 XT (8GB VRAM)
+* **Backend & Frontend:** KoboldCpp (Vulkan) + SillyTavern (dijalankan via `~/AI/start-rp.sh`)
+* **Model AI:** **Mag-Mell** (upgrade satu tingkat di atas **Stheno** — lebih baik dalam menjaga alur cerita, nuansa dialog, dan *character adherence*)
+* **Karakter Roleplay:** **Sadie Adler** (Red Dead Redemption 2)
+
+### 2. Hasil Pengujian
+* Berhasil menjalankan sesi *roleplay* lokal **100% offline** dengan respons konsisten dan *in-character* untuk Sadie Adler.
+* Transisi dari **Stheno** ke **Mag-Mell** terasa lebih matang secara gaya penulisan dan tetap lancar di VRAM 8GB (RX 6600 XT).
+
+### 3. Kendala yang Dihadapi Hari Ini
+* **Biaya & Kurs Stripe (OpenRouter):** Top-up $5 kredit berubah menjadi **$6.44** (Rp 123.242,48 jika pakai kurs konversi Stripe `1 USD = Rp 19.137` + biaya admin $0.80 + PPN 11%). Solusi: pilih mata uang **USD** saat checkout agar ikut kurs bank yang jauh lebih murah.
+* **Kartu Debit BCA Mastercard:** Transaksi ditolak oleh *Mastercard Identity Check* karena nomor HP belum terdaftar di e-Banking BCA. Saat mencoba aktivasi lewat aplikasi **myBCA**, muncul peringatan wajib mendaftarkan nomor HP dulu melalui menu *"Daftar e-Banking"* di mesin ATM BCA.
+* **SeaBank (Alternatif):** Akun berhasil dibuat dan di-top-up lewat HP adik, tetapi saat dibuka di HP **Infinix** tetap meminta verifikasi wajah ulang (*device change*). Kendala utama: kamera depan HP Infinix rusak dan adik enggan meminjamkan HP-nya.
+* **ShopeePay:** Saldo sudah terlanjur di-top-up ke ShopeePay, sehingga tidak bisa langsung dipakai di OpenRouter (yang tidak mendukung pembayaran lokal QRIS/E-wallet secara langsung).
+* **Evaluasi CiptaRouterAI (Alternatif Sementara):** Menemukan layanan API aggregator lokal dengan paket Unlimited (Rp 7.000/hari, ada trial gratis 2 jam) yang mendukung ShopeePay/QRIS, namun diputuskan **tidak dijadikan pilihan utama** karena stabilitas dan kualitas respons di bawah standar serta berisiko *timeout* saat jam ramai.
+
+### 4. Next Step
+1. Besok daftarkan nomor HP di menu *Daftar e-Banking* di **ATM BCA**, lalu aktifkan fitur **Debit Online** di aplikasi **myBCA / BCA mobile**.
+2. Selesaikan top-up **$5 OpenRouter** (pastikan pilih mata uang **`US$6,44`**) dan buat API Key (`sk-or-v1-...`).
+3. Mulai bangun **asisten pribadi offline dengan fitur Vision** (baca screenshot & *problem solving*) menggunakan **Ollama + Open WebUI** atau **LM Studio / Jan AI**.
