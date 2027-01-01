@@ -169,21 +169,8 @@ Pilih salah satu metode berikut:
   basicAuthUser:
     username: "[USERNAME_KAMU]"
     password: "[PASSWORD_KAMU]"
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-    ## 📅 Log: 1 Januari 2027 Eksperimen Local AI Roleplay & Kendala Integrasi API
+    ```
+    ##  Log: 1 Januari 2027 Eksperimen Local AI Roleplay & Kendala Integrasi API
 
 ### 1. Stack & Setup Lokal
 * **OS / Hardware:** Nobara Linux | AMD Radeon RX 6600 XT (8GB VRAM)
