@@ -168,8 +168,12 @@ Pilih salah satu metode berikut:
   basicAuthMode: true
   basicAuthUser:
     username: "[USERNAME_KAMU]"
-    password: "[PASSWORD_KAMU]"
-    ```
+    password: "[PASSWORD_KAMU]" ```
+
+
+
+
+    
     ##  Log: 1 Januari 2027 Eksperimen Local AI Roleplay & Kendala Integrasi API
 
 ### 1. Stack & Setup Lokal
