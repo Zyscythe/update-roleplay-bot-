@@ -164,11 +164,13 @@ Pilih salah satu metode berikut:
 
 <img width="220" height="310" alt="image" src="https://github.com/user-attachments/assets/4854b2d7-7459-4c4b-9249-333f42b9d3bc" />
 
-  
+  ```
   basicAuthMode: true
   basicAuthUser:
     username: "[USERNAME_KAMU]"
     password: "[PASSWORD_KAMU]"
+```
+
 
 
 
