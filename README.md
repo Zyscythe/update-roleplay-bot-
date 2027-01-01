@@ -169,6 +169,18 @@ Pilih salah satu metode berikut:
   basicAuthUser:
     username: "[USERNAME_KAMU]"
     password: "[PASSWORD_KAMU]"
+---
+
+
+
+
+
+
+
+
+
+
+
 
 
     ## 📅 Log: 1 Januari 2027 Eksperimen Local AI Roleplay & Kendala Integrasi API
